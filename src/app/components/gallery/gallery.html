@@ -1,18 +1,21 @@
 <div class="container mx-auto p-4">
-  <h1 class="text-3xl font-bold mb-6 text-center">Mi Galería Angular</h1>
+  <h1 class="text-3xl font-bold mb-6 text-center">Mi Galería Dinámica</h1>
 
-  <!-- Usamos un solo grid que gestiona todo -->
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+  <div 
+    cdkDropList 
+    (cdkDropListDropped)="drop($event)"
+    class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    
     @for (img of images(); track img.id; let isFirst = $first) {
       <app-image-item 
+        cdkDrag
         [imageData]="img" 
         [isFeatured]="isFirst"
         (onDelete)="removeImage($event)"
         [class.md:col-span-2]="isFirst"
-        [class.md:row-span-2]="isFirst">
+        [class.md:row-span-2]="isFirst"
+        class="cursor-move">
       </app-image-item>
-    } @empty {
-      <p class="text-center col-span-full text-slate-500">No hay imágenes en la galería.</p>
     }
   </div>
 </div>
