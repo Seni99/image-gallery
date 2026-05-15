@@ -6,14 +6,15 @@ import { Component, input, output } from '@angular/core';
   templateUrl: './image-item.html',
 })
 export class ImageItemComponent {
-  // El input para los datos de la imagen
+  
   imageData = input.required<any>(); 
   
-  // ¡ESTO ES LO QUE FALTA! El input para saber si es destacada
-  // Por defecto lo ponemos en false
+
   isFeatured = input<boolean>(false); 
 
-  // El output para avisar del borrado
+
+  isSelected = input<boolean>(false); 
+
   onDelete = output<number>(); 
 
   handleDelete(event: Event) {

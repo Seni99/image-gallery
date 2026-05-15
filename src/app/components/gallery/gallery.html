@@ -1,5 +1,15 @@
 <div class="container mx-auto p-4">
-  <h1 class="text-3xl font-bold mb-6 text-center">Mi Galería Dinámica</h1>
+  <div class="flex justify-between items-center mb-6">
+    <h1 class="text-3xl font-bold">Mi Galería</h1>
+    
+    @if (selectedCount() > 0) {
+      <button 
+        (click)="deleteSelected()"
+        class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-all shadow-lg animate-bounce-in">
+        Eliminar {{ selectedCount() }} seleccionadas
+      </button>
+    }
+  </div>
 
   <div 
     cdkDropList 
@@ -11,10 +21,12 @@
         cdkDrag
         [imageData]="img" 
         [isFeatured]="isFirst"
+        [isSelected]="selectedIds().has(img.id)" 
         (onDelete)="removeImage($event)"
+        (click)="toggleSelection(img.id)"
         [class.md:col-span-2]="isFirst"
         [class.md:row-span-2]="isFirst"
-        class="cursor-move">
+        class="cursor-pointer">
       </app-image-item>
     }
   </div>
